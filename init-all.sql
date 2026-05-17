@@ -1,5 +1,6 @@
 -- Auth DB
-CREATE DATABASE IF NOT EXISTS platform_auth_db;
+DROP DATABASE IF EXISTS platform_auth_db;
+CREATE DATABASE platform_auth_db;
 USE platform_auth_db;
 
 CREATE TABLE IF NOT EXISTS roles (
@@ -44,7 +45,8 @@ INSERT INTO users (email, password, name, role_id) VALUES
 ('admin@platform.com', '$2a$10$S9A7bK2vHhL.S3g1J1i3NuF도3iL4P.8u6L5K.5yG4.H5yG4.H5yG4.', 'Super Admin', 1);
 
 -- Participant DB
-CREATE DATABASE IF NOT EXISTS platform_participant_db;
+DROP DATABASE IF EXISTS platform_participant_db;
+CREATE DATABASE platform_participant_db;
 USE platform_participant_db;
 
 CREATE TABLE IF NOT EXISTS organizations (
@@ -79,8 +81,10 @@ CREATE TABLE IF NOT EXISTS org_memberships (
 INSERT INTO organizations (name, address) VALUES
 ('LPK Maju Jaya', 'Jakarta, Indonesia'),
 ('LSP Sertifikasi Profesional', 'Bandung, Indonesia');
+
 -- Program DB
-CREATE DATABASE IF NOT EXISTS platform_program_db;
+DROP DATABASE IF EXISTS platform_program_db;
+CREATE DATABASE platform_program_db;
 USE platform_program_db;
 
 CREATE TABLE IF NOT EXISTS schemes (
@@ -124,8 +128,10 @@ INSERT INTO schemes (name, description, version) VALUES
 INSERT INTO programs (scheme_id, title, description, duration_days, quota, status) VALUES
 (1, 'Digital Marketing Boot Camp Q2', 'Intensive 30-day training', 30, 50, 'active'),
 (2, 'Cyber Security Fundamentals', 'Foundational 15-day training', 15, 30, 'active');
+
 -- Registration DB
-CREATE DATABASE IF NOT EXISTS platform_registration_db;
+DROP DATABASE IF EXISTS platform_registration_db;
+CREATE DATABASE platform_registration_db;
 USE platform_registration_db;
 
 CREATE TABLE IF NOT EXISTS registrations (
@@ -141,7 +147,7 @@ CREATE TABLE IF NOT EXISTS registration_documents (
     id INT AUTO_INCREMENT PRIMARY KEY,
     registration_id INT NOT NULL,
     document_type VARCHAR(100),
-    file_path VARCHAR(512),
+    file_path VARCHAR(512) NOT NULL,
     status ENUM('pending', 'verified', 'rejected') DEFAULT 'pending',
     verified_at TIMESTAMP NULL,
     FOREIGN KEY (registration_id) REFERENCES registrations(id)
@@ -154,8 +160,10 @@ CREATE TABLE IF NOT EXISTS waitlists (
     added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (registration_id) REFERENCES registrations(id)
 );
+
 -- Document DB
-CREATE DATABASE IF NOT EXISTS platform_document_db;
+DROP DATABASE IF EXISTS platform_document_db;
+CREATE DATABASE platform_document_db;
 USE platform_document_db;
 
 CREATE TABLE IF NOT EXISTS documents (
@@ -177,8 +185,10 @@ CREATE TABLE IF NOT EXISTS document_access_logs (
     accessed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (document_id) REFERENCES documents(id)
 );
+
 -- Payment DB
-CREATE DATABASE IF NOT EXISTS platform_payment_db;
+DROP DATABASE IF EXISTS platform_payment_db;
+CREATE DATABASE platform_payment_db;
 USE platform_payment_db;
 
 CREATE TABLE IF NOT EXISTS invoices (
@@ -212,8 +222,10 @@ CREATE TABLE IF NOT EXISTS refunds (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (payment_id) REFERENCES payments(id)
 );
+
 -- Assessment DB
-CREATE DATABASE IF NOT EXISTS platform_assessment_db;
+DROP DATABASE IF EXISTS platform_assessment_db;
+CREATE DATABASE platform_assessment_db;
 USE platform_assessment_db;
 
 CREATE TABLE IF NOT EXISTS assessments (
@@ -248,7 +260,8 @@ CREATE TABLE IF NOT EXISTS assessment_decisions (
 );
 
 -- Certificate DB
-CREATE DATABASE IF NOT EXISTS platform_certificate_db;
+DROP DATABASE IF EXISTS platform_certificate_db;
+CREATE DATABASE platform_certificate_db;
 USE platform_certificate_db;
 
 CREATE TABLE IF NOT EXISTS certificates (
@@ -282,7 +295,8 @@ CREATE TABLE IF NOT EXISTS signatures (
 );
 
 -- Notification DB
-CREATE DATABASE IF NOT EXISTS platform_notification_db;
+DROP DATABASE IF EXISTS platform_notification_db;
+CREATE DATABASE platform_notification_db;
 USE platform_notification_db;
 
 CREATE TABLE IF NOT EXISTS notification_templates (
@@ -322,7 +336,8 @@ INSERT INTO notification_templates (channel, template_name, subject, body) VALUE
 ('whatsapp', 'CERT_ISSUED', NULL, 'Selamat {{name}}! Sertifikat {{program}} Anda sudah terbit. Cek di portal!');
 
 -- Reporting DB
-CREATE DATABASE IF NOT EXISTS platform_reporting_db;
+DROP DATABASE IF EXISTS platform_reporting_db;
+CREATE DATABASE platform_reporting_db;
 USE platform_reporting_db;
 
 CREATE TABLE IF NOT EXISTS report_configs (
@@ -337,7 +352,5 @@ CREATE TABLE IF NOT EXISTS cached_reports (
     report_type VARCHAR(50) NOT NULL,
     data JSON NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    expires_at TIMESTAMP
+    expires_at TIMESTAMP NULL
 );
-
-

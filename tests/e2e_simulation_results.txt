@@ -1,0 +1,4 @@
+--- E2E SIMULATION START ---\n[2026-05-17T12:13:38.054Z] Executing Step: Participant Login...
+[2026-05-17T12:13:38.083Z] ❌ Participant Login FAILED: 
+[2026-05-17T12:13:38.084Z] !!! SIMULATION ABORTED !!!
+Reason: 

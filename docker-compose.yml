@@ -125,10 +125,58 @@ services:
     networks:
       - certification-network
 
+  certificate-service:
+    build: ./services/certificate-service
+    container_name: certificate-service
+    ports:
+      - "3007:3007"
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=db
+      - PORT=3007
+    depends_on:
+      - db
+    networks:
+      - certification-network
+
+  notification-service:
+    build: ./services/notification-service
+    container_name: notification-service
+    ports:
+      - "8084:8084"
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=db
+      - PORT=8084
+    depends_on:
+      - db
+    networks:
+      - certification-network
+
+  reporting-service:
+    build: ./services/reporting-service
+    container_name: reporting-service
+    ports:
+      - "8085:8085"
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=db
+      - PORT=8085
+    depends_on:
+      - db
+    networks:
+      - certification-network
 
 networks:
   certification-network:
     driver: bridge
+
 
 volumes:
   db_data:
