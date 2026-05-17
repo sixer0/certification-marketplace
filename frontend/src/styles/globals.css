@@ -3,17 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 17, 24, 39;
-  --background-start-rgb: 243, 244, 246;
-  --background-end-rgb: 255, 255, 255;
+  --color-primary-default: #1A45C5;
+  --color-primary-hover: #1E40AF;
+  --color-surface-default: #FFFFFF;
+  --color-surface-elevated: #F9FAFB;
+  --color-surface-subtle: #F3F4F6;
+  --color-status-success: #10B981;
+  --color-status-error: #EF4444;
+  --color-status-warning: #F59E0B;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  @apply font-sans text-base;
+  background-color: var(--color-surface-subtle);
+}
+
+.app-container {
+  @apply container mx-auto px-4;
 }

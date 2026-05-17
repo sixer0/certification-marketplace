@@ -8,14 +8,23 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#1C4ED8',
-          dark: '#153eb1',
-          light: '#4d6df5',
+          DEFAULT: '#1A45C5',
+          hover: '#1E40AF',
         },
-        secondary: '#F3F4F6',
-        accent: '#10B981',
-        warning: '#F59E0B',
-        danger: '#EF4444',
+        surface: {
+          DEFAULT: '#FFFFFF',
+          elevated: '#F9FAFB',
+          subtle: '#F3F4F6',
+        },
+        status: {
+          success: '#10B981',
+          error: '#EF4444',
+          warning: '#F59E0B',
+        },
+      },
+      borderRadius: {
+        lg: '0.5rem',
+        xl: '0.75rem',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
