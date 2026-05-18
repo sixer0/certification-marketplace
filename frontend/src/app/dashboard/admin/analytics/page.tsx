@@ -1,9 +1,9 @@
-import { Container } from '@/src/components/ui/layout/Container';
-import { Card } from '@/src/components/ui/display/Card';
-import { Table } from '@/src/components/ui/display/Table';
-import { Badge } from '@/src/components/ui/display/Badge';
-import { Input, Button, Label } from '@/src/components/ui/form';
-import { Toast } from '@/src/components/ui/feedback/Toast';
+import { Container } from '@/components/ui/layout/Container';
+import { Card } from '@/components/ui/display/Card';
+import { Table } from '@/components/ui/display/Table';
+import { Badge } from '@/components/ui/display/Badge';
+import { Input, Button, Label } from '@/components/ui/form';
+import { Toast } from '@/components/ui/feedback/Toast';
 import { useState } from 'react';
 
 // Mock data for KPIs
